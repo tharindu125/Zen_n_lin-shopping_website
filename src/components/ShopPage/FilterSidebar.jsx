@@ -57,15 +57,14 @@ const FilterSidebar = ({
         {/* Mobile Header */}
         <div className="filter-mobile-header">
           <h3 className="filter-title">Filters</h3>
-          {isMobileOpen && (
-            <button
-              className="filter-close-btn"
-              onClick={onMobileClose}
-              aria-label="Close filters"
-            >
-              <FaTimes size={20} />
-            </button>
-          )}
+          <button
+            className="filter-close-btn"
+            onClick={onMobileClose}
+            aria-label="Close filters"
+            style={{ display: isMobileOpen ? 'flex' : 'none' }}
+          >
+            <FaTimes size={20} />
+          </button>
         </div>
 
         {/* Clear Filters */}

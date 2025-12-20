@@ -48,13 +48,32 @@
   top: 100px;
 }
 
-.filter-header {
+.filter-mobile-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #eee;
+  width: 100%;
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #050a304a;
+}
+
+.filter-mobile-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  flex-grow: 1; /* Allow title to take available space */
+}
+
+.filter-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: var(--dark-brown);
+  flex-shrink: 0; /* Prevent button from shrinking */
 }
 
 .filter-header h3 {
