@@ -20,6 +20,15 @@ const ShopPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
+  // Toggle body class when mobile filter opens/closes
+  useEffect(() => {
+    if (isMobileFilterOpen) {
+      document.body.classList.add('filter-open');
+    } else {
+      document.body.classList.remove('filter-open');
+    }
+  }, [isMobileFilterOpen]);
+
   const PRODUCTS_PER_PAGE = 9;
 
   // Get page title and description based on category
@@ -155,14 +164,20 @@ const ShopPage = () => {
 
   // Reset page when filters change
   useEffect(() => {
-    setCurrentPage(1);
+    // Use setTimeout to make state update asynchronous
+    setTimeout(() => {
+      setCurrentPage(1);
+    });
   }, [category, subcategory, selectedCategories, priceRange, selectedRating, sortBy]);
 
   // Reset filters when category changes
   useEffect(() => {
-    setSelectedCategories([]);
-    setPriceRange({ min: 0, max: 500 });
-    setSelectedRating(0);
+    // Use setTimeout to make state updates asynchronous
+    setTimeout(() => {
+      setSelectedCategories([]);
+      setPriceRange({ min: 0, max: 500 });
+      setSelectedRating(0);
+    });
   }, [category, subcategory]);
 
   // Handlers
