@@ -50,19 +50,19 @@ const ProductGrid = ({
 
           <div className="view-toggle">
             <button
-              className={`view-btn ${viewMode === 'grid' ? 'active' : ''}`}
+              className={`view-btn active ${viewMode === 'grid' ? 'active' : ''}`}
               onClick={() => onViewModeChange('grid')}
               aria-label="Grid view"
             >
               <FaTh />
             </button>
-            <button
+            {/* <button
               className={`view-btn ${viewMode === 'list' ? 'active' : ''}`}
               onClick={() => onViewModeChange('list')}
               aria-label="List view"
             >
               <FaList />
-            </button>
+            </button> */}
           </div>
         </div>
       </div>
