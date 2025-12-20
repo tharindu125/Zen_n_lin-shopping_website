@@ -151,9 +151,9 @@ const FilterSidebar = ({
                   aria-label="Maximum price"
                 />
               </div>
-              <div className="price-inputs">
+              <div className="price-filter">
                 <div className="price-input-group">
-                  <label htmlFor="min-price" className='margin-right-10'>Min ($)</label>
+                  <label htmlFor="min-price">Min ($)</label>
                   <input
                     id="min-price"
                     type="number"
@@ -167,7 +167,7 @@ const FilterSidebar = ({
                   />
                 </div>
                 <div className="price-input-group">
-                  <label htmlFor="max-price" className='margin-right-5'>Max ($)</label>
+                  <label htmlFor="max-price">Max ($)</label>
                   <input
                     id="max-price"
                     type="number"
@@ -217,7 +217,7 @@ const FilterSidebar = ({
                     <span className="custom-radio"></span>
                     <span className="stars">
                       {renderStars(rating)}
-                      <span className="rating-label">& Up</span>
+                      {rating < 5 && <span className="rating-label">& Up</span>}
                     </span>
                   </label>
                 </div>
