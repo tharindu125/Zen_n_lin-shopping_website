@@ -25,10 +25,11 @@ const ProductGrid = ({
       {/* Toolbar */}
       <div className="grid-toolbar">
         <div className="toolbar-left">
-          <button className="filter-toggle-btn" onClick={onFilterToggle}>
-            <FaFilter />
-            <span>Filters</span>
-          </button>
+          <div className="controls-left">
+            <button className="mobile-filter-btn" onClick={onFilterToggle}>
+              <FaFilter /> Filters
+            </button>
+          </div>
           <span className="products-count">
             Showing <strong>{products.length}</strong> of{' '}
             <strong>{totalProducts}</strong> products

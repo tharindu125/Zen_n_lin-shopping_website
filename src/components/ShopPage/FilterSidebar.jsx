@@ -30,7 +30,11 @@ const FilterSidebar = ({
 
   const renderStars = (count) => {
     return Array.from({ length: 5 }, (_, i) => (
-      <FaStar key={i} className={i < count ? 'star filled' : 'star empty'} />
+      <FaStar
+        key={i}
+        className={i < count ? 'star filled' : 'star empty'}
+        size={14}
+      />
     ));
   };
 
@@ -52,15 +56,25 @@ const FilterSidebar = ({
       <aside className={`filter-sidebar ${isMobileOpen ? 'open' : ''}`}>
         {/* Mobile Header */}
         <div className="filter-mobile-header">
-          <h3>Filters</h3>
-          <button className="filter-close-btn" onClick={onMobileClose}>
-            <FaTimes />
-          </button>
+          <h3 className="filter-title">Filters</h3>
+          {isMobileOpen && (
+            <button
+              className="filter-close-btn"
+              onClick={onMobileClose}
+              aria-label="Close filters"
+            >
+              <FaTimes size={20} />
+            </button>
+          )}
         </div>
 
         {/* Clear Filters */}
         {hasActiveFilters && (
-          <button className="clear-filters-btn" onClick={onClearFilters}>
+          <button
+            className="clear-filters-btn"
+            onClick={onClearFilters}
+            aria-label="Clear all filters"
+          >
             Clear All Filters
           </button>
         )}
@@ -70,23 +84,34 @@ const FilterSidebar = ({
           <button
             className="filter-section-header"
             onClick={() => toggleSection('categories')}
+            aria-expanded={expandedSections.categories}
           >
-            <span>Categories</span>
-            {expandedSections.categories ? <FaChevronUp /> : <FaChevronDown />}
+            <span className="section-title">Categories</span>
+            {expandedSections.categories ?
+              <FaChevronUp size={14} /> :
+              <FaChevronDown size={14} />
+            }
           </button>
           {expandedSections.categories && (
             <div className="filter-section-content">
               {categories.map((category) => (
-                <label key={category.id} className="filter-checkbox">
+                <div key={category.id} className="filter-option">
                   <input
+                    id={`category-${category.id}`}
                     type="checkbox"
                     checked={selectedCategories.includes(category.id)}
                     onChange={() => onCategoryChange(category.id)}
+                    className="visually-hidden"
                   />
-                  <span className="checkmark"></span>
-                  <span className="label-text">{category.name}</span>
-                  <span className="count">({category.count})</span>
-                </label>
+                  <label
+                    htmlFor={`category-${category.id}`}
+                    className="filter-label"
+                  >
+                    <span className="custom-checkbox"></span>
+                    <span className="label-text">{category.name}</span>
+                    <span className="item-count">({category.count})</span>
+                  </label>
+                </div>
               ))}
             </div>
           )}
@@ -97,37 +122,18 @@ const FilterSidebar = ({
           <button
             className="filter-section-header"
             onClick={() => toggleSection('price')}
+            aria-expanded={expandedSections.price}
           >
-            <span>Price Range</span>
-            {expandedSections.price ? <FaChevronUp /> : <FaChevronDown />}
+            <span className="section-title">Price Range</span>
+            {expandedSections.price ?
+              <FaChevronUp size={14} /> :
+              <FaChevronDown size={14} />
+            }
           </button>
           {expandedSections.price && (
             <div className="filter-section-content">
-              <div className="price-inputs">
-                <div className="price-input-group">
-                  <label>Min</label>
-                  <input
-                    type="number"
-                    value={priceRange.min}
-                    onChange={(e) =>
-                      onPriceChange({ ...priceRange, min: Number(e.target.value) })
-                    }
-                    min="0"
-                    max={priceRange.max}
-                  />
-                </div>
-                <span className="price-separator">-</span>
-                <div className="price-input-group">
-                  <label>Max</label>
-                  <input
-                    type="number"
-                    value={priceRange.max}
-                    onChange={(e) =>
-                      onPriceChange({ ...priceRange, max: Number(e.target.value) })
-                    }
-                    min={priceRange.min}
-                  />
-                </div>
+              <div className="price-display">
+                ${priceRange.min.toFixed(2)} - ${priceRange.max.toFixed(2)}
               </div>
               <div className="price-slider">
                 <input
@@ -136,10 +142,44 @@ const FilterSidebar = ({
                   max="500"
                   value={priceRange.max}
                   onChange={(e) =>
-                    onPriceChange({ ...priceRange, max: Number(e.target.value) })
+                    onPriceChange({
+                      ...priceRange,
+                      max: Math.max(priceRange.min, Number(e.target.value))
+                    })
                   }
                   className="slider"
+                  aria-label="Maximum price"
                 />
+              </div>
+              <div className="price-inputs">
+                <div className="price-input-group">
+                  <label htmlFor="min-price">Min ($)</label>
+                  <input
+                    id="min-price"
+                    type="number"
+                    value={priceRange.min}
+                    onChange={(e) => {
+                      const minVal = Math.min(Math.max(0, Number(e.target.value)), priceRange.max);
+                      onPriceChange({ ...priceRange, min: minVal });
+                    }}
+                    min="0"
+                    max={priceRange.max}
+                  />
+                </div>
+                <div className="price-input-group">
+                  <label htmlFor="max-price">Max ($)</label>
+                  <input
+                    id="max-price"
+                    type="number"
+                    value={priceRange.max}
+                    onChange={(e) => {
+                      const maxVal = Math.min(Math.max(priceRange.min, Number(e.target.value)), 500);
+                      onPriceChange({ ...priceRange, max: maxVal });
+                    }}
+                    min={priceRange.min}
+                    max="500"
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -150,42 +190,66 @@ const FilterSidebar = ({
           <button
             className="filter-section-header"
             onClick={() => toggleSection('rating')}
+            aria-expanded={expandedSections.rating}
           >
-            <span>Rating</span>
-            {expandedSections.rating ? <FaChevronUp /> : <FaChevronDown />}
+            <span className="section-title">Rating</span>
+            {expandedSections.rating ?
+              <FaChevronUp size={14} /> :
+              <FaChevronDown size={14} />
+            }
           </button>
           {expandedSections.rating && (
             <div className="filter-section-content">
               {ratings.map((rating) => (
-                <label key={rating} className="filter-radio">
+                <div key={rating} className="filter-option">
                   <input
+                    id={`rating-${rating}`}
                     type="radio"
                     name="rating"
                     checked={selectedRating === rating}
                     onChange={() => onRatingChange(rating)}
+                    className="visually-hidden"
                   />
-                  <span className="radio-mark"></span>
-                  <span className="stars">{renderStars(rating)}</span>
-                  <span className="rating-label">& Up</span>
-                </label>
+                  <label
+                    htmlFor={`rating-${rating}`}
+                    className="filter-label"
+                  >
+                    <span className="custom-radio"></span>
+                    <span className="stars">
+                      {renderStars(rating)}
+                      <span className="rating-label">& Up</span>
+                    </span>
+                  </label>
+                </div>
               ))}
-              <label className="filter-radio">
+              <div className="filter-option">
                 <input
+                  id="rating-all"
                   type="radio"
                   name="rating"
                   checked={selectedRating === 0}
                   onChange={() => onRatingChange(0)}
+                  className="visually-hidden"
                 />
-                <span className="radio-mark"></span>
-                <span className="rating-label">All Ratings</span>
-              </label>
+                <label
+                  htmlFor="rating-all"
+                  className="filter-label"
+                >
+                  <span className="custom-radio"></span>
+                  <span className="rating-label">All Ratings</span>
+                </label>
+              </div>
             </div>
           )}
         </div>
 
         {/* Mobile Apply Button */}
         <div className="filter-mobile-footer">
-          <button className="apply-filters-btn" onClick={onMobileClose}>
+          <button
+            className="apply-filters-btn"
+            onClick={onMobileClose}
+            aria-label="Apply filters"
+          >
             Apply Filters
           </button>
         </div>
