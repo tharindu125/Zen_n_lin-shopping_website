@@ -80,13 +80,13 @@ const FilterSidebar = ({
         )}
 
         {/* Categories Filter */}
-        <div className="filter-section">
+        <div className="filter-section Categories-filter">
           <button
             className="filter-section-header"
             onClick={() => toggleSection('categories')}
             aria-expanded={expandedSections.categories}
           >
-            <span className="section-title">Categories</span>
+            <span className="filter-section-title">Categories</span>
             {expandedSections.categories ?
               <FaChevronUp size={14} /> :
               <FaChevronDown size={14} />
@@ -101,7 +101,7 @@ const FilterSidebar = ({
                     type="checkbox"
                     checked={selectedCategories.includes(category.id)}
                     onChange={() => onCategoryChange(category.id)}
-                    className="visually-hidden"
+                    className="visually-hidden margin-right-5"
                   />
                   <label
                     htmlFor={`category-${category.id}`}
@@ -124,7 +124,7 @@ const FilterSidebar = ({
             onClick={() => toggleSection('price')}
             aria-expanded={expandedSections.price}
           >
-            <span className="section-title">Price Range</span>
+            <span className="filter-section-title">Price Range</span>
             {expandedSections.price ?
               <FaChevronUp size={14} /> :
               <FaChevronDown size={14} />
@@ -153,7 +153,7 @@ const FilterSidebar = ({
               </div>
               <div className="price-inputs">
                 <div className="price-input-group">
-                  <label htmlFor="min-price">Min ($)</label>
+                  <label htmlFor="min-price" className='margin-right-10'>Min ($)</label>
                   <input
                     id="min-price"
                     type="number"
@@ -167,7 +167,7 @@ const FilterSidebar = ({
                   />
                 </div>
                 <div className="price-input-group">
-                  <label htmlFor="max-price">Max ($)</label>
+                  <label htmlFor="max-price" className='margin-right-5'>Max ($)</label>
                   <input
                     id="max-price"
                     type="number"
@@ -192,7 +192,7 @@ const FilterSidebar = ({
             onClick={() => toggleSection('rating')}
             aria-expanded={expandedSections.rating}
           >
-            <span className="section-title">Rating</span>
+            <span className="filter-section-title">Rating</span>
             {expandedSections.rating ?
               <FaChevronUp size={14} /> :
               <FaChevronDown size={14} />
