@@ -41,42 +41,54 @@ const HeroCarousel = () => {
           <div
             key={slide.id}
             className={`carousel-slide ${index === currentSlide ? 'active' : ''}`}
-            style={{ backgroundColor: slide.bgColor }}
           >
+            <div className="slide-background">
+              <img
+                src={slide.image}
+                alt={slide.title}
+                loading="lazy"
+                className="background-image"
+              />
+              <div className="gradient-overlay" />
+            </div>
+            
             <div className="slide-content">
-              <div className="slide-text">
+              <div className="text-container">
                 <span className="slide-subtitle">{slide.subtitle}</span>
                 <h1 className="slide-title">{slide.title}</h1>
                 <p className="slide-description">{slide.description}</p>
+              </div>
+              
+              <div className="cta-container">
                 <a href={slide.buttonLink} className="slide-btn">
                   {slide.buttonText}
+                  <span className="btn-arrow">→</span>
                 </a>
-              </div>
-              <div className="slide-image">
-                <img src={slide.image} alt={slide.title} />
               </div>
             </div>
           </div>
         ))}
 
-        {/* Navigation Arrows */}
-        <button className="carousel-arrow prev" onClick={goToPrev} aria-label="Previous slide">
-          <FaChevronLeft />
-        </button>
-        <button className="carousel-arrow next" onClick={goToNext} aria-label="Next slide">
-          <FaChevronRight />
-        </button>
-
-        {/* Dots Navigation */}
-        <div className="carousel-dots">
-          {heroSlides.map((_, index) => (
-            <button
-              key={index}
-              className={`carousel-dot ${index === currentSlide ? 'active' : ''}`}
-              onClick={() => goToSlide(index)}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
+        {/* Navigation Controls */}
+        <div className="controls-container">
+          <button className="carousel-arrow prev" onClick={goToPrev} aria-label="Previous slide">
+            <FaChevronLeft />
+          </button>
+          
+          <div className="dots-container">
+            {heroSlides.map((_, index) => (
+              <button
+                key={index}
+                className={`carousel-dot ${index === currentSlide ? 'active' : ''}`}
+                onClick={() => goToSlide(index)}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+          
+          <button className="carousel-arrow next" onClick={goToNext} aria-label="Next slide">
+            <FaChevronRight />
+          </button>
         </div>
       </div>
     </section>
