@@ -32,7 +32,6 @@ const Homepage = () => {
         subtitle="Latest trends in men's and women's clothing"
         products={clothingProducts}
         link="/categories/clothing"
-        bgColor="cream"
       />
 
       {/* Promotional Banner */}
