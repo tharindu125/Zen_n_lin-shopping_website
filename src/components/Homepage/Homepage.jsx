@@ -7,6 +7,7 @@ import Testimonials from './Testimonials';
 import Newsletter from './Newsletter';
 import { products } from '../../data/products';
 import './Homepage.css';
+import Footer from '../Footer/Footer';
 
 const Homepage = () => {
   // Filter products by category
@@ -67,6 +68,8 @@ const Homepage = () => {
 
       {/* Newsletter */}
       <Newsletter />
+
+      <Footer />
     </main>
   );
 };

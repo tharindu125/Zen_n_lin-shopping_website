@@ -1,0 +1,238 @@
+/* ===================================
+   ZEN N LIN - Color Styles
+   Color Scheme:
+   - Cream Beige: #E8D9C4
+   - Golden Brown: #785D32
+   - Dark Brown: #3E160C
+   - Navy Blue: #050A30
+   =================================== */
+
+
+/* Footer Container */
+.footer-container {
+  background-color: #050A30;
+  color: #ffffff;
+  padding: 40px 20px 20px;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+/* Make brand section wider */
+.brand-section-container {
+  grid-column: span 2;
+}
+
+.brand-section .tagline {
+  max-width: 400px;
+}
+
+/* Footer Sections */
+.footer-section {
+  margin-bottom: 30px;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #E8D9C4;
+}
+
+/* Brand Section */
+.brand-section .logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #f5f5f5;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  color: #b0b0b0;
+  line-height: 1.5;
+  max-width: 250px;
+}
+
+/* Footer Links */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #b0b0b0;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+/* Newsletter Form */
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 300px;
+}
+
+.email-input {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  background-color: #2d2d2d;
+  color: #ffffff;
+}
+
+.email-input::placeholder {
+  color: #999;
+}
+
+.subscribe-btn {
+  padding: 12px 20px;
+  background-color: #4a4a4a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.subscribe-btn:hover {
+  background-color: #5e5e5e;
+}
+
+/* Footer Bottom Section */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding-top: 30px;
+  border-top: 1px solid #333;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: #b0b0b0;
+  font-size: 1.4rem;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #ffffff;
+}
+
+/* Payment Methods */
+.payment-methods {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.payment-icon {
+  background-color: #2d2d2d;
+  color: #b0b0b0;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Copyright */
+.copyright {
+  color: #777;
+  font-size: 0.85rem;
+  width: 100%;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .brand-section-container {
+    grid-column: span 2;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .footer-section {
+    text-align: center;
+  }
+  
+  .brand-section-container {
+    grid-column: span 1;
+  }
+  
+  .newsletter-form {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  
+  .footer-bottom {
+    align-items: center !important;
+  }
+  
+  .social-icons,
+  .payment-methods {
+    justify-content: center;
+  }
+
+  .section-title {
+    position: relative; /* ensure ::after positions relative to this */
+    text-align: center; /* optional: centers the text itself */
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--golden-brown);
+    border-radius: 2px;
+  }
+
+}
