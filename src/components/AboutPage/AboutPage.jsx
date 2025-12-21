@@ -127,7 +127,7 @@ const AboutPage = () => {
               <h2 className="section-title">Our Story</h2>
               <p>
                 Zen n lin was born from a simple vision: to create an online shopping platform that combines
-                quality, variety, and exceptional customer service. What started as a small venture in 2020
+                quality, variety, and exceptional customer service. What started as a small venture in 2025
                 has grown into a trusted marketplace serving thousands of happy customers.
               </p>
               <p>
@@ -183,7 +183,7 @@ const AboutPage = () => {
       </section>
 
       {/* Team Section */}
-      <section className="about-team">
+      {/* <section className="about-team">
         <div className="container">
           <h2 className="section-title centered">Meet Our Team</h2>
           <p className="section-subtitle">The passionate people behind Zen n lin</p>
@@ -199,7 +199,7 @@ const AboutPage = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Features Section */}
       <section className="about-features">

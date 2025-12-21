@@ -8,6 +8,7 @@ import Newsletter from './Newsletter';
 import { products } from '../../data/products';
 import './Homepage.css';
 import Footer from '../Footer/Footer';
+import FloatingButtons from '../Footer/FloatingButtons';
 
 const Homepage = () => {
   // Filter products by category
@@ -69,7 +70,11 @@ const Homepage = () => {
       {/* Newsletter */}
       <Newsletter />
 
+      {/* Footer */}
       <Footer />
+
+      {/* Floating Buttons */}
+      <FloatingButtons />
     </main>
   );
 };
